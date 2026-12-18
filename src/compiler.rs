@@ -740,7 +740,7 @@ impl<'a> Parser<'a> {
         }
 
         // Loop and evaluate higher precedence infix operations
-        while self.current().kind != TokenKind::EOT && self.getcurrentprecedence() >= precedence {
+        while self.current().kind != TokenKind::EOT && self.getcurrentprecedence() > precedence {
             self.advance();
             match self.getinfix() {
                 Some(func) => func(self),
